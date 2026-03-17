@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Education · {{ profile.name }}{% endblock %}
+
+{% block content %}
+  <section class="py-4 py-md-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="d-flex flex-wrap align-items-baseline gap-3 mb-2">
+            <h1 class="h3 mb-0 section-title">{{ profile.name }} – Education & Resume</h1>
+            {% if profile.resume_file %}
+              <a class="btn btn-sm btn-primary"
+                href="{{ profile.resume_file.url }}"
+                target="_blank">
+                Download PDF
+              </a>
+            {% endif %}
+          </div>
+          <p class="text-muted mb-4">{{ profile.title }}</p>
+
+          <div class="card shadow-sm mb-3">
+            <div class="card-body">
+              <h2 class="h5">Professional Summary</h2>
+              <p class="mb-0">{{ profile.summary }}</p>
+            </div>
+          </div>
+
+          <div class="card shadow-sm mb-3">
+            <div class="card-body">
+              <h2 class="h5">Education</h2>
+              <div class="vstack gap-3">
+                {% for e in profile.education %}
+                  <div>
+                    <div class="fw-semibold">{{ e.degree }}</div>
+                    <div class="text-muted">{{ e.school }} — {{ e.year }}</div>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h2 class="h5">Certifications</h2>
+              <ul class="mb-0">
+                {% for c in profile.certifications %}
+                  <li>{{ c }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h2 class="h5">Skills</h2>
+              <div class="vstack gap-3">
+                {% for group, items in profile.skills.items %}
+                  <div>
+                    <div class="fw-semibold">{{ group }}</div>
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+                      {% for item in items %}
+                        <span class="badge rounded-pill text-bg-light border">{{ item }}</span>
+                      {% endfor %}
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+
+              <hr class="my-4" />
+              <div class="small text-muted">Contact</div>
+              <div class="mt-2">
+                <div class="mb-1">{{ profile.phone }}</div>
+                <div class="mb-1"><a href="{{ profile.linkedin }}" target="_blank" rel="noreferrer">LinkedIn</a></div>
+                <div class="mb-1"><a href="{{ profile.github }}" target="_blank" rel="noreferrer">GitHub</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+

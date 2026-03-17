@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Projects · {{ profile.name }}{% endblock %}
+
+{% block content %}
+  <section class="py-4 py-md-5">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-2 mb-3">
+        <div>
+          <h1 class="h3 mb-1 section-title">Projects</h1>
+          <div class="text-muted">Selected work and project links</div>
+        </div>
+        <a class="btn btn-outline-dark" href="{{ profile.github }}" target="_blank" rel="noreferrer">View GitHub</a>
+      </div>
+
+      <div class="row g-3">
+        {% for p in profile.projects %}
+          <div class="col-lg-6">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div>
+                    <h2 class="h5 mb-1">{{ p.name }}</h2>
+                    <div class="text-muted small mb-3">{{ p.stack }}</div>
+                  </div>
+                  <a class="btn btn-sm btn-outline-secondary" href="{{ p.github }}" target="_blank" rel="noreferrer">GitHub</a>
+                </div>
+                <ul class="mb-0">
+                  {% for h in p.highlights %}
+                    <li class="muted">{{ h }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endblock %}
+

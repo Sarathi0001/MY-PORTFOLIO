@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Contact · {{ profile.name }}{% endblock %}
+
+{% block content %}
+  <section class="py-4 py-md-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <h1 class="h3 mb-1">Contact</h1>
+          <p class="text-muted mb-4">
+            Send me a message — it will be delivered to me directly.
+          </p>
+
+          <div class="card shadow-sm">
+            <div class="card-body">
+              {% include "portfolio/_contact_form.html" with form=form next_url=next_url show_back=show_back %}
+
+              <div class="text-muted small mt-3">
+                Tip: during development, emails are printed in the terminal unless you set SMTP env vars.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <h2 class="h5 mb-3">Direct contact</h2>
+              <div class="vstack gap-2">
+                <div><strong>{{ profile.phone }}</strong></div>
+                <div><a href="{{ profile.linkedin }}" target="_blank" rel="noreferrer">LinkedIn</a></div>
+                <div><a href="{{ profile.github }}" target="_blank" rel="noreferrer">GitHub</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+

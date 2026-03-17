@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ profile.name }} · Portfolio{% endblock %}
+
+{% block content %}
+  <section class="py-4 py-md-5" id="top">
+    <div class="container">
+      <div class="hero-surface p-4 p-md-5 shadow-sm">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span class="pill small">Backend</span>
+              <span class="pill small">Django</span>
+              <span class="pill small">Python</span>
+            </div>
+            <h1 class="display-5 fw-bold mb-2 section-title">{{ profile.name }}</h1>
+            <p class="lead muted mb-3">{{ profile.title }}</p>
+            <p class="mb-4 muted">{{ profile.summary }}</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a class="btn btn-primary btn-lg" href="#contact">Contact</a>
+              <a class="btn btn-outline-secondary btn-lg" href="#projects">Projects</a>
+              <a class="btn btn-outline-dark btn-lg" href="#skills">Skills</a>
+            </div>
+            <div class="mt-4 d-flex flex-wrap gap-3 small muted">
+              <span>{{ profile.phone }}</span>
+              <span><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></span>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-semibold mb-3">Quick links</h2>
+                <div class="d-grid gap-2">
+                  <a class="btn btn-dark" href="{{ profile.linkedin }}" target="_blank" rel="noreferrer">LinkedIn</a>
+                  <a class="btn btn-outline-dark" href="{{ profile.github }}" target="_blank" rel="noreferrer">GitHub</a>
+                </div>
+                <hr class="my-4" />
+                <h3 class="h6 fw-semibold mb-2">Tech stack</h3>
+                <div class="d-flex flex-wrap gap-2">
+                  {% for group, items in profile.skills.items %}
+                    {% for item in items %}
+                      <span class="badge rounded-pill text-bg-light border">{{ item }}</span>
+                    {% endfor %}
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-4 py-md-5" id="projects">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="h4 mb-0 section-title">Projects</h2>
+        <a class="small" href="{% url 'projects' %}">See all →</a>
+      </div>
+      <div class="row g-3">
+        {% for p in profile.projects|slice:":2" %}
+          <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div>
+                    <h3 class="h5 mb-1">{{ p.name }}</h3>
+                    <div class="text-muted small mb-3">{{ p.stack }}</div>
+                  </div>
+                  <a class="btn btn-sm btn-outline-secondary" href="{{ p.github }}" target="_blank" rel="noreferrer">GitHub</a>
+                </div>
+                <ul class="mb-0">
+                  {% for h in p.highlights %}
+                    <li class="muted">{{ h }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-4 py-md-5" id="skills">
+    <div class="container">
+      <h2 class="h4 mb-3 section-title">Skills</h2>
+      <div class="row g-3">
+        {% for group, items in profile.skills.items %}
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h3 class="h6 fw-semibold">{{ group }}</h3>
+                <div class="d-flex flex-wrap gap-2">
+                  {% for item in items %}
+                    <span class="badge text-bg-primary-subtle text-primary-emphasis border border-primary-subtle">{{ item }}</span>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-4 py-md-5" id="resume">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <h2 class="h5 section-title mb-3">Education</h2>
+              <div class="d-flex flex-column flex-lg-row gap-3 align-items-lg-center justify-content-between mb-3">
+                <h2 class="h5 section-title mb-0">Education</h2>
+                {% if profile.resume_file %}
+                  <a
+                    class="btn btn-sm btn-outline-primary"
+                    href="{% static profile.resume_file %}"
+                    download
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Download resume (PDF)
+                  </a>
+                {% endif %}
+              </div>
+              <div class="vstack gap-3">
+                {% for e in profile.education %}
+                  <div>
+                    <div class="fw-semibold">{{ e.degree }}</div>
+                    <div class="muted">{{ e.school }} — {{ e.year }}</div>
+                  </div>
+                {% endfor %}
+              </div>
+              <div class="mt-3">
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'resume' %}">View full resume</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <h2 class="h5 section-title mb-3">Certifications</h2>
+              <ul class="mb-0">
+                {% for c in profile.certifications %}
+                  <li class="muted">{{ c }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-4 py-md-5" id="contact">
+    <div class="container">
+      <div class="row justify-content-center mb-4">
+        <div class="col-lg-8">
+          <h2 class="h4 section-title mb-2 text-center">Contact</h2>
+          <p class="muted mb-4 text-center">
+            Send a message here. It will go directly to <strong>{{ profile.email }}</strong>.
+          </p>
+          <div class="card shadow-sm">
+            <div class="card-body">
+              {% include "portfolio/_contact_form.html" with form=form next_url=next_url show_back=False %}
+              <div class="text-muted small mt-3 text-center">
+                Prefer email? <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
